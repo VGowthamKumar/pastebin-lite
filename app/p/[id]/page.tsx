@@ -20,8 +20,17 @@ export default async function Page(
   );
 
   if (!res.ok) {
-    notFound();
-  }
+  return (
+    <main style={{ padding: "2rem", fontFamily: "system-ui" }}>
+      <h2>Paste unavailable</h2>
+      <p>
+        The paste may not be available yet, or it may have expired or reached
+        its maximum number of views.
+      </p>
+    </main>
+  );
+}
+
 
   const data: PasteResponse = await res.json();
 
